@@ -1,0 +1,188 @@
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Декоративный фон (без влияния на клики) --- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-bg__blobs {
+  position: absolute;
+  inset: 0;
+}
+
+.page-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.85;
+  animation: pageBgBlob 32s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-bg__blob {
+    animation: none;
+  }
+}
+
+.page-bg__blob--1 {
+  width: min(520px, 90vw);
+  height: min(520px, 90vw);
+  top: -12%;
+  left: -18%;
+  background: radial-gradient(circle, rgb(26 107 74 / 22%) 0%, rgb(196 224 208 / 35%) 45%, transparent 68%);
+  animation-duration: 36s;
+}
+
+.page-bg__blob--2 {
+  width: min(420px, 75vw);
+  height: min(420px, 75vw);
+  top: 38%;
+  right: -14%;
+  background: radial-gradient(circle, rgb(196 224 208 / 55%) 0%, rgb(26 107 74 / 12%) 50%, transparent 65%);
+  animation-duration: 28s;
+  animation-delay: -8s;
+}
+
+.page-bg__blob--3 {
+  width: min(380px, 70vw);
+  height: min(380px, 70vw);
+  bottom: -8%;
+  left: 18%;
+  background: radial-gradient(circle, rgb(120 160 130 / 18%) 0%, rgb(26 107 74 / 10%) 55%, transparent 70%);
+  animation-duration: 30s;
+  animation-delay: -14s;
+}
+
+@keyframes pageBgBlob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(28px, -22px) scale(1.04);
+  }
+  66% {
+    transform: translate(-18px, 16px) scale(0.98);
+  }
+}
+
+.page-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(26 107 74 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(26 107 74 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, rgb(0 0 0 / 55%), transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, rgb(0 0 0 / 55%), transparent 72%);
+}
+
+.page-bg__diagonals {
+  position: absolute;
+  inset: -40%;
+  background: repeating-linear-gradient(
+    -18deg,
+    transparent,
+    transparent 72px,
+    rgb(26 107 74 / 0.028) 72px,
+    rgb(26 107 74 / 0.028) 73px
+  );
+  opacity: 0.85;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+#main > section:not(:first-child) {
+  border-top: 1px solid var(--color-border);
+}
+
+.section--surface {
+  background: var(--color-surface);
+}
+
+.section--tint {
+  background: var(--section-tint);
+}
+
+/* Плотнее: услуги → FAQ → достижения → отзывы → запись */
+.section--tight {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.section--reviews .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.section--reviews .section__title {
+  margin-bottom: 0;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65em;
+  color: var(--color-text);
+}
+
+.about__intro {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 42rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.skip-link:focus {
+  left: var(--gutter);
+  top: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

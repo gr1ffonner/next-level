@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEXT LEVEL — просмотры и тренировки в академиях Европы</title>
+  <script>try{var _l=localStorage.getItem('nl-lang');if(_l==='en'||_l==='ru')document.documentElement.lang=_l;}catch(e){}</script>
+  <meta name="description" content="Прямой доступ к просмотрам в европейских академиях.">
+  <link rel="icon" href="assets/images/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/images/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="nl-page" data-whatsapp="79000000000" data-page="home">
+  <a class="nl-skip" href="#main" data-i18n="a11y_skip">К содержанию</a>
+
+  <header class="nl-header" id="nl-header" role="banner">
+    <div class="nl-header__inner">
+      <a class="nl-brand" href="index.html#hero" data-i18n-aria="a11y_brand">
+        <img
+          class="nl-brand__img"
+          src="assets/images/brand/logo-lockup.png"
+          width="1024"
+          height="532"
+          alt="NEXT LEVEL FOOTBALL PROGRAM"
+          decoding="async"
+        >
+      </a>
+
+      <nav class="nl-nav" data-i18n-aria="a11y_nav">
+        <a href="programs.html" data-i18n="nav_programs">Программы</a>
+        <a href="player-support.html" data-i18n="nav_support">Сопровождение</a>
+        <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+        <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+
+      <div class="nl-header__tail">
+        <div class="nl-header__socials" role="group" data-i18n-aria="a11y_social">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+        </div>
+        <div class="nl-lang" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nl-burger" id="nl-burger" data-i18n-aria="a11y_open_menu" aria-expanded="false" aria-controls="nl-mobile">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nl-nav-backdrop" id="nl-nav-backdrop" aria-hidden="true"></div>
+
+  <div class="nl-mobile" id="nl-mobile" aria-hidden="true" role="dialog" data-i18n-aria="a11y_menu">
+    <div class="nl-lang nl-lang--in-drawer" role="group" data-i18n-aria="a11y_lang">
+      <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+      <span class="nl-lang__sep" aria-hidden="true">|</span>
+      <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="programs.html" data-i18n="nav_programs">Программы</a>
+    <a href="player-support.html" data-i18n="nav_support">Сопровождение</a>
+    <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+    <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+    <div class="nl-mobile__social" role="group" data-i18n-aria="a11y_social">
+      <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+        <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+        <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+        <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+        <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+    </div>
+  </div>
+
+  <main class="nl-main" id="main">
+    <section class="nl-hero" id="hero" aria-labelledby="hero-title">
+      <div class="nl-hero__bg" aria-hidden="true">
+        <img class="nl-hero__bg-img" src="assets/images/photos/home/hero-poster.webp" width="1920" height="1083" alt="" fetchpriority="high" decoding="async">
+        <div class="nl-hero__vignette"></div>
+      </div>
+      <div class="nl-hero__inner">
+        <h1 class="nl-hero__title" id="hero-title" data-i18n="home_hero_1">Твой шанс попасть в европейскую академию</h1>
+        <p class="nl-hero__subline">
+          <span class="nl-hero__sub-text" data-i18n="home_hero_2">Просмотры и тренировки в Европе</span>
+          <span class="nl-hero__flags" role="group" data-i18n-aria="home_hero_flags_aria" aria-label="Испания, Италия, Бельгия, Кипр">
+            <img class="nl-hero__flag" src="assets/images/flags/spain.png" width="32" height="24" alt="" loading="eager" decoding="async" />
+            <img class="nl-hero__flag" src="assets/images/flags/italy.png" width="32" height="24" alt="" loading="eager" decoding="async" />
+            <img class="nl-hero__flag" src="assets/images/flags/belguim.png" width="32" height="24" alt="" loading="eager" decoding="async" />
+            <img class="nl-hero__flag" src="assets/images/flags/cypros.png" width="32" height="24" alt="" loading="eager" decoding="async" />
+          </span>
+        </p>
+        <div class="nl-hero__actions">
+          <a href="contact.html" class="nl-pill nl-pill--green" data-i18n="home_cta_programs">Записаться на просмотры</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nl-features" id="features" aria-labelledby="features-title">
+      <div class="nl-container">
+        <h2 class="nl-features__head" id="features-title" data-i18n="home_features_h">NEXT LEVEL — это прямой доступ к просмотру в европейских академиях</h2>
+        <ul class="nl-feature-cards">
+          <li class="nl-feature-card">
+            <div class="nl-feature-card__media">
+              <img
+                class="nl-feature-card__img"
+                src="assets/images/photos/home/eu-train.jpg"
+                width="800"
+                height="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="nl-feature-card__body">
+              <h3 class="nl-feature-card__h">
+                <span class="nl-feature-card__n">01</span> <span data-i18n="home_f1h">Тренировки в академиях Европы</span>
+              </h3>
+              <p class="nl-feature-card__p" data-i18n="home_f1p">Неделя тренировок в составе 2–3 европейских академий</p>
+            </div>
+          </li>
+          <li class="nl-feature-card">
+            <div class="nl-feature-card__media">
+              <img
+                class="nl-feature-card__img"
+                src="assets/images/photos/home/clubs.jpg"
+                width="800"
+                height="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="nl-feature-card__body">
+              <h3 class="nl-feature-card__h">
+                <span class="nl-feature-card__n">02</span> <span data-i18n="home_f2h">Просмотры в клубах</span>
+              </h3>
+              <p class="nl-feature-card__p" data-i18n="home_f2p">Возможность показать себя и получить опыт в европейских академиях</p>
+            </div>
+          </li>
+          <li class="nl-feature-card">
+            <div class="nl-feature-card__media">
+              <img
+                class="nl-feature-card__img"
+                src="assets/images/photos/home/chance.jpg"
+                width="800"
+                height="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="nl-feature-card__body">
+              <h3 class="nl-feature-card__h">
+                <span class="nl-feature-card__n">03</span> <span data-i18n="home_f3h">Шанс попасть в команду</span>
+              </h3>
+              <p class="nl-feature-card__p" data-i18n="home_f3p">Лучшие игроки получают предложения от клубов</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="nl-video-placeholder"
+      id="academy-video"
+      aria-label="Превью видео"
+      data-i18n-aria="home_video_aria"
+    >
+      <div class="nl-video-placeholder__frame">
+        <img
+          class="nl-video-placeholder__img"
+          src="assets/images/photos/home/hero-poster.webp"
+          width="1920"
+          height="1083"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <section class="nl-home-panels" id="home-panels" data-i18n-aria="home_panels_aria" aria-label="Программы и сопровождение">
+      <div class="nl-container">
+        <div class="nl-home-panels__grid">
+          <a class="nl-home-panel" href="programs.html">
+            <img
+              class="nl-home-panel__img"
+              src="assets/images/photos/home/clubs.jpg"
+              width="800"
+              height="500"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="nl-home-panel__label" data-i18n="home_panel_programs">Просмотры в Европе</span>
+          </a>
+          <a class="nl-home-panel" href="player-support.html">
+            <img
+              class="nl-home-panel__img"
+              src="assets/images/photos/home/academy-training.webp"
+              width="1472"
+              height="980"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="nl-home-panel__label" data-i18n="home_panel_support">Индивидуальное сопровождение игрока</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nl-cta" id="footer-cta" aria-labelledby="cta-title">
+      <div class="nl-container nl-cta__wrap">
+        <div class="nl-cta__text">
+          <h2 id="cta-title" data-i18n="home_cta2_h">Сделайте следующий шаг в карьере футболиста</h2>
+          <p class="nl-cta__lead" data-i18n="home_cta2_p">Получите консультацию и узнайте, как выйти на уровень европейских академий.</p>
+        </div>
+        <div class="nl-cta__actions">
+          <a href="contact.html" class="nl-pill nl-pill--green" data-i18n="home_cta_programs">Записаться на просмотры</a>
+          <button type="button" class="nl-cta__wa-btn" data-wa-cta>
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />
+            <span data-i18n="home_cta_wa_btn">WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nl-site-foot" role="contentinfo">
+    <div class="nl-site-foot__grid nl-container">
+      <div>
+        <a class="nl-site-foot__logo" href="index.html#hero">
+          <img src="assets/images/brand/logo-lockup.png" width="360" height="188" alt="NEXT LEVEL" decoding="async" loading="lazy">
+        </a>
+        <p class="nl-site-foot__tag" data-i18n="foot_tag">Просмотры и тренировки в академиях Европы. Сопровождение и честные ожидания.</p>
+      </div>
+      <nav data-i18n-aria="a11y_foot_nav">
+        <h2 class="nl-site-foot__h" data-i18n="foot_sections">Разделы</h2>
+        <ul class="nl-site-foot__list">
+          <li><a href="programs.html" data-i18n="nav_programs">Программы</a></li>
+          <li><a href="player-support.html" data-i18n="nav_support">Сопровождение</a></li>
+          <li><a href="about-the-project.html" data-i18n="nav_about">О проекте</a></li>
+          <li><a href="contact.html" data-i18n="nav_contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_social">Соцсети</h2>
+        <div class="nl-site-foot__social" role="group" data-i18n-aria="a11y_social_foot">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async" loading="lazy">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async" loading="lazy">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async" loading="lazy">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_lang">Язык</h2>
+        <div class="nl-lang nl-lang--foot" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="nl-site-foot__bottom">
+      <p>© <span id="year"></span> NEXT LEVEL</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

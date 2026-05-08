@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — NEXT LEVEL</title>
+  <meta name="description" content="Заявка в NEXT LEVEL: WhatsApp, форма, соцсети.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand" aria-label="NEXT LEVEL">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name"><b>NEXT</b> <i>LEVEL</i></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="programs.html">Программы</a>
+      <a href="support.html">Сопровождение</a>
+      <a href="about.html">О проекте</a>
+      <a href="contact.html" class="active">Контакты</a>
+    </nav>
+    <div class="site-header__tail">
+      <a href="#form" class="pill pill--green">Форма <span class="pill__arrow" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="page-hero page-hero--short">
+    <div class="container">
+      <div class="page-hero__topline">
+        <span class="meta-label">Раздел / Контакты</span>
+        <span class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Свяжитесь с нами</span>
+      </div>
+      <h1 class="page-hero__title">
+        Заявка<br>на <span class="accent-green">просмотры</span><br>и <em>консультацию</em>
+      </h1>
+      <p class="lead" style="margin-top: 32px; max-width: 60ch;">
+        Оставь заявку — уточним позицию, срок, формат. Ответ по возможности в WhatsApp; дублируем важное в письме, если оставляешь email.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== FORM + CONTACTS ========== -->
+  <section class="section section--field section--tight" id="form">
+    <div class="container">
+      <div class="contact-grid">
+
+        <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('.contact-form__sent').hidden = false;">
+          <div class="contact-form__head">
+            <span class="meta-label">Form · 01</span>
+            <span class="meta-label">Обязательные *</span>
+          </div>
+
+          <h2 class="display display--lg" style="margin-bottom: 32px;">
+            Заполните <em class="serif-italic">заявку</em>
+          </h2>
+
+          <div class="field-grid">
+            <label class="field">
+              <span class="field__label">Имя игрока *</span>
+              <input class="field__input" type="text" name="name" placeholder="Дмитрий Иванов" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Возраст *</span>
+              <input class="field__input" type="number" name="age" placeholder="15" min="6" max="40" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Позиция</span>
+              <input class="field__input" type="text" name="position" placeholder="Например: нападающий">
+            </label>
+            <label class="field">
+              <span class="field__label">Текущий клуб / академия</span>
+              <input class="field__input" type="text" name="club" placeholder="Inter Academy / Без клуба">
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Кто заполняет форму?</span>
+              <input class="field__input" type="text" name="who" placeholder="Игрок / Родитель">
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Местоположение</span>
+              <input class="field__input" type="text" name="location" placeholder="Страна / Город">
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Когда планируете поездку?</span>
+              <input class="field__input" type="text" name="trip" placeholder="Месяц / Год">
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Email</span>
+              <input class="field__input" type="email" name="email" placeholder="name@mail.com">
+            </label>
+            <label class="field field--full">
+              <span class="field__label">WhatsApp / телефон *</span>
+              <input class="field__input" type="tel" name="phone" placeholder="+357 99 123456" required>
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Комментарий</span>
+              <textarea class="field__input field__textarea" name="comment" rows="4" placeholder="Дополнительно…"></textarea>
+            </label>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" required>
+            <span>Согласие на обработку персональных данных и связь по указанным каналам</span>
+          </label>
+
+          <div class="contact-form__foot">
+            <button type="submit" class="pill pill--green">
+              Отправить заявку <span class="pill__arrow" aria-hidden="true"></span>
+            </button>
+            <span class="meta-label">Ответ в течение 24 часов</span>
+          </div>
+
+          <div class="contact-form__sent" hidden>
+            <span class="kicker__dot kicker__dot--green" aria-hidden="true"></span>
+            Заявка получена. Свяжемся с вами в&nbsp;ближайшее время.
+          </div>
+        </form>
+
+        <aside class="contact-side">
+
+          <div class="contact-block">
+            <div class="meta-label">Прямая связь</div>
+            <a href="#" class="contact-line">
+              <span class="contact-line__name">WhatsApp</span>
+              <span class="contact-line__val">+357 99 12 34 56</span>
+              <span class="contact-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#" class="contact-line">
+              <span class="contact-line__name">Telegram</span>
+              <span class="contact-line__val">@nextlevel</span>
+              <span class="contact-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#" class="contact-line">
+              <span class="contact-line__name">Instagram</span>
+              <span class="contact-line__val">@nextlevel.football</span>
+              <span class="contact-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="mailto:hello@nextlevel.football" class="contact-line">
+              <span class="contact-line__name">Email</span>
+              <span class="contact-line__val">hello@nextlevel.football</span>
+              <span class="contact-line__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="contact-block">
+            <div class="meta-label">Локации</div>
+            <ul class="locations">
+              <li><span>01</span><b>Барселона</b><em>Испания</em></li>
+              <li><span>02</span><b>Милан</b><em>Италия</em></li>
+              <li><span>03</span><b>Брюссель</b><em>Бельгия</em></li>
+              <li><span>04</span><b>Лимасол</b><em>Кипр</em></li>
+            </ul>
+          </div>
+
+          <div class="contact-block contact-block--accent">
+            <div class="meta-label" style="color: rgba(255,255,255,0.6);">Часы работы</div>
+            <div class="contact-block__title">Время<br>работы</div>
+            <div class="hours">
+              <div class="hours__row"><span>Пн — Пт</span><b>10:00 — 19:00</b></div>
+              <div class="hours__row"><span>Сб</span><b>11:00 — 16:00</b></div>
+              <div class="hours__row"><span>Вс</span><b>—</b></div>
+            </div>
+            <div class="meta-label" style="color: rgba(255,255,255,0.6); margin-top: 16px;">Время CET (UTC +1)</div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="site-foot__inner">
+      <div>
+        <div class="site-foot__big">NEXT <i>LEVEL</i></div>
+        <p class="body-p">Просмотры и тренировки в академиях Европы. Сопровождение и честные ожидания.</p>
+      </div>
+      <div>
+        <div class="site-foot__h">Разделы</div>
+        <ul class="site-foot__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="programs.html">Программы</a></li>
+          <li><a href="support.html">Сопровождение</a></li>
+          <li><a href="about.html">О проекте</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="site-foot__h">Связь</div>
+        <ul class="site-foot__list">
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="mailto:hello@nextlevel.football">Email</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="site-foot__h">Локации</div>
+        <ul class="site-foot__list">
+          <li>Барселона · Испания</li>
+          <li>Милан · Италия</li>
+          <li>Брюссель · Бельгия</li>
+          <li>Лимасол · Кипр</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot__bottom">
+      <span>© 2026 NEXT LEVEL</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

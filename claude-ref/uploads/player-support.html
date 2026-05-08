@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Сопровождение — NEXT LEVEL</title>
+  <script>try{var _l=localStorage.getItem('nl-lang');if(_l==='en'||_l==='ru')document.documentElement.lang=_l;}catch(e){}</script>
+  <meta name="description" content="Индивидуальное сопровождение: план, специалисты, международный вектор, путь в европейский клуб.">
+  <link rel="icon" href="assets/images/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/images/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/framer-pages.css">
+</head>
+<body class="nl-page nl-page--framer nl-page--support" data-whatsapp="79000000000" data-page="support">
+  <a class="nl-skip" href="#main" data-i18n="a11y_skip">К содержанию</a>
+
+  <header class="nl-header" id="nl-header" role="banner">
+    <div class="nl-header__inner">
+      <a class="nl-brand" href="index.html" data-i18n-aria="a11y_brand">
+        <img class="nl-brand__img" src="assets/images/brand/logo-lockup.png" width="1024" height="532" alt="NEXT LEVEL FOOTBALL PROGRAM" decoding="async">
+      </a>
+      <nav class="nl-nav" data-i18n-aria="a11y_nav">
+        <a href="programs.html" data-i18n="nav_programs">Программы</a>
+        <a href="player-support.html" class="is-active" aria-current="page" data-i18n="nav_support">Сопровождение</a>
+        <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+        <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+      <div class="nl-header__tail">
+        <div class="nl-header__socials" role="group" data-i18n-aria="a11y_social">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+        </div>
+        <div class="nl-lang" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nl-burger" id="nl-burger" data-i18n-aria="a11y_open_menu" aria-expanded="false" aria-controls="nl-mobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nl-nav-backdrop" id="nl-nav-backdrop" aria-hidden="true"></div>
+
+  <div class="nl-mobile" id="nl-mobile" aria-hidden="true" role="dialog" data-i18n-aria="a11y_menu">
+    <div class="nl-lang nl-lang--in-drawer" role="group" data-i18n-aria="a11y_lang">
+      <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+      <span class="nl-lang__sep" aria-hidden="true">|</span>
+      <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="programs.html" data-i18n="nav_programs">Программы</a>
+    <a href="player-support.html" class="is-active" aria-current="page" data-i18n="nav_support">Сопровождение</a>
+    <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+    <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+    <div class="nl-mobile__social" role="group" data-i18n-aria="a11y_social">
+      <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+        <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+        <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+        <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+        <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+    </div>
+  </div>
+
+  <main class="nl-sub" id="main">
+    <h1 class="fr-sr-only" data-i18n="su_h1">Сопровождение</h1>
+
+    <section class="fr-sec fr-sec--programs-blue fr-sec--support-first fr-support-individual" aria-labelledby="h-band">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-band" data-i18n="su_band_h">Индивидуальное сопровождение футболиста</h2>
+        <div class="fr-support-panel fr-support-panel--support-hero">
+          <p class="fr-p fr-support-band-lead" data-i18n="su_band_1">Ведём игрока от оценки уровня до выхода в европейский клуб</p>
+          <div class="fr-cta fr-cta--center fr-support-cta1">
+            <a href="contact.html" class="nl-pill nl-pill--green" data-i18n="su_cta1">Получить консультацию</a>
+          </div>
+          <p class="fr-p fr-support-band-kicker" data-i18n="su_band_2">Работаем индивидуально с каждым игроком</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-task">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-task" data-i18n="su_task_h">Наша задача</h2>
+        <div class="fr-support-panel">
+          <p class="fr-p" data-i18n="su_task_p">Дать игроку чёткий план развития, подобрать лучших специалистов и довести его до профессионального уровня.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-vec">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-vec" data-i18n="su_vec_h">Направления работы</h2>
+        <div class="fr-support-panel">
+        <ul class="fr-list fr-list--support">
+          <li data-i18n="su_d1">Индивидуальный план развития</li>
+          <li data-i18n="su_d2">Анализ текущего уровня игрока</li>
+          <li data-i18n="su_d3">Определение приоритетных направлений для прогресса (техника, физика, психология, мышление)</li>
+          <li data-i18n="su_d4">Создание дорожной карты развития на 2 года</li>
+          <li>
+            <span data-i18n="su_d5">Подбор и координация команды специалистов:</span>
+            <ul class="fr-list fr-list--nest">
+              <li data-i18n="su_d5a">тренер по технике</li>
+              <li data-i18n="su_d5b">тренер по физподготовке</li>
+              <li data-i18n="su_d5c">спортивный психолог</li>
+              <li data-i18n="su_d5d">игровой аналитик / ментор</li>
+            </ul>
+          </li>
+          <li data-i18n="su_d6">Анализ игровых решений, позиционирования и поведения на поле</li>
+          <li data-i18n="su_d7">Примеры от профессионалов и разбор, как применить их в своей игре</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--support-mid" aria-labelledby="h-intl">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-intl" data-i18n="su_intl_h">Международный опыт</h2>
+        <div class="fr-support-panel fr-support-panel--mid">
+        <p class="fr-p" data-i18n="su_int1">Все решения принимаются с учетом возраста, потенциала и долгосрочных целей игрока.</p>
+        <h3 class="fr-h3 fr-h3--support-dev" data-i18n="su_int_dev_h">Международное развитие</h3>
+        <ul class="fr-list fr-list--support">
+          <li data-i18n="su_id1">Организация сборов, просмотров, стажировок за границей</li>
+          <li data-i18n="su_id2">Получение обратной связи от иностранных специалистов и клубов</li>
+          <li data-i18n="su_id3">Подготовка игрока к следующему этапу карьеры, переход на более высокий уровень</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-res">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-res" data-i18n="su_res_h">В результате игрок:</h2>
+        <div class="fr-support-panel">
+        <ul class="fr-list fr-list--support fr-list--support-result">
+          <li data-i18n="su_r1">Выстраивает стратегию развития</li>
+          <li data-i18n="su_r2">Получает международный опыт</li>
+          <li data-i18n="su_r3">Приближается к профессиональному уровню</li>
+          <li data-i18n="su_r4">Получает шанс попасть в европейский клуб</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue fr-sec--support-last fr-sec--support-dream" aria-labelledby="h-sys">
+      <div class="fr-container fr-container--wide fr-page-rail fr-support-finale">
+        <div class="fr-support-finale__box">
+        <div class="fr-support-finale__head">
+        <h2 class="fr-h3 fr-support-sys-h" id="h-sys" data-i18n="su_sys_h">Системный путь в профессиональный футбол</h2>
+        </div>
+        <div class="fr-cta fr-cta--center fr-support-cta2">
+          <a href="contact.html" class="nl-pill nl-pill--green" data-i18n="su_cta2">Получить сопровождение</a>
+        </div>
+        <p class="fr-line fr-support-wa" data-i18n="su_line">Свяжитесь с нами в WhatsApp или Instagram</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nl-site-foot" role="contentinfo">
+    <div class="nl-site-foot__grid nl-container">
+      <div>
+        <a class="nl-site-foot__logo" href="index.html">
+          <img src="assets/images/brand/logo-lockup.png" width="360" height="188" alt="NEXT LEVEL" decoding="async" loading="lazy">
+        </a>
+        <p class="nl-site-foot__tag" data-i18n="foot_tag">Просмотры и тренировки в академиях Европы. Сопровождение и честные ожидания.</p>
+      </div>
+      <nav data-i18n-aria="a11y_foot_nav">
+        <h2 class="nl-site-foot__h" data-i18n="foot_sections">Разделы</h2>
+        <ul class="nl-site-foot__list">
+          <li><a href="programs.html" data-i18n="nav_programs">Программы</a></li>
+          <li><a href="player-support.html" data-i18n="nav_support">Сопровождение</a></li>
+          <li><a href="about-the-project.html" data-i18n="nav_about">О проекте</a></li>
+          <li><a href="contact.html" data-i18n="nav_contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_social">Соцсети</h2>
+        <div class="nl-site-foot__social" role="group" data-i18n-aria="a11y_social_foot">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+        </div>
+      </div>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_lang">Язык</h2>
+        <div class="nl-lang nl-lang--foot" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="nl-site-foot__bottom">
+      <p>© <span id="year"></span> NEXT LEVEL</p>
+    </div>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

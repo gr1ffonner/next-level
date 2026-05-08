@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Программа — NEXT LEVEL</title>
+  <script>try{var _l=localStorage.getItem('nl-lang');if(_l==='en'||_l==='ru')document.documentElement.lang=_l;}catch(e){}</script>
+  <meta name="description" content="Ход программы, неделя в академиях Испании и Италии, стоимость, распорядок дня.">
+  <link rel="icon" href="assets/images/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/images/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/framer-pages.css">
+</head>
+<body class="nl-page nl-page--framer nl-page--programs" data-whatsapp="79000000000" data-page="programs">
+  <a class="nl-skip" href="#main" data-i18n="a11y_skip">К содержанию</a>
+
+  <header class="nl-header" id="nl-header" role="banner">
+    <div class="nl-header__inner">
+      <a class="nl-brand" href="index.html" data-i18n-aria="a11y_brand">
+        <img class="nl-brand__img" src="assets/images/brand/logo-lockup.png" width="1024" height="532" alt="NEXT LEVEL FOOTBALL PROGRAM" decoding="async">
+      </a>
+      <nav class="nl-nav" data-i18n-aria="a11y_nav">
+        <a href="programs.html" class="is-active" aria-current="page" data-i18n="nav_programs">Программы</a>
+        <a href="player-support.html" data-i18n="nav_support">Сопровождение</a>
+        <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+        <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+      <div class="nl-header__tail">
+        <div class="nl-header__socials" role="group" data-i18n-aria="a11y_social">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+        </div>
+        <div class="nl-lang" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nl-burger" id="nl-burger" data-i18n-aria="a11y_open_menu" aria-expanded="false" aria-controls="nl-mobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nl-nav-backdrop" id="nl-nav-backdrop" aria-hidden="true"></div>
+
+  <div class="nl-mobile" id="nl-mobile" aria-hidden="true" role="dialog" data-i18n-aria="a11y_menu">
+    <div class="nl-lang nl-lang--in-drawer" role="group" data-i18n-aria="a11y_lang">
+      <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+      <span class="nl-lang__sep" aria-hidden="true">|</span>
+      <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="programs.html" class="is-active" aria-current="page" data-i18n="nav_programs">Программы</a>
+    <a href="player-support.html" data-i18n="nav_support">Сопровождение</a>
+    <a href="about-the-project.html" data-i18n="nav_about">О проекте</a>
+    <a href="contact.html" data-i18n="nav_contacts">Контакты</a>
+    <div class="nl-mobile__social" role="group" data-i18n-aria="a11y_social">
+      <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+        <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+        <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+        <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+      <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+        <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+      </a>
+    </div>
+  </div>
+
+  <main class="nl-sub" id="main">
+    <h1 class="fr-sr-only" data-i18n="pr_page_h1">Программа</h1>
+    <section class="fr-sec fr-sec--programs-blue fr-sec--benefits" aria-labelledby="h-benefits">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2--benefits" id="h-benefits" data-i18n="pr_ben_h">Что дает программа</h2>
+        <div class="fr-benefits__list-wrap">
+          <ul class="fr-list fr-list--benefits">
+            <li data-i18n="pr_l1">Просмотры и тренировки в академиях Испании и Италии</li>
+            <li data-i18n="pr_l2">Шанс попасть в европейский клуб</li>
+            <li data-i18n="pr_l3">оценка уровня игрока от профессионалов</li>
+            <li data-i18n="pr_l4">Новый международный опыт</li>
+            <li data-i18n="pr_l5">План развития игрока</li>
+          </ul>
+        </div>
+        <div class="fr-dual fr-dual--benefits-photos" role="group" data-i18n-aria="pr_gal_aria">
+          <img src="assets/images/photos/support/field-betis-presentation.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+          <img src="assets/images/photos/support/club-presentation-santcugat.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-where">
+      <div class="fr-where fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-where" data-i18n="pr_where_h">Как проходит программа</h2>
+        <div class="fr-support-panel">
+          <p class="fr-p" data-i18n-html="pr_w1"></p>
+          <p class="fr-p" data-i18n-html="pr_w2"></p>
+        </div>
+        <h2 class="fr-h2 fr-h2--support-task" id="h-week" data-i18n="pr_w3_h">Программа недели включает</h2>
+        <div class="fr-support-panel">
+          <ul class="fr-list fr-list--support">
+            <li data-i18n="pr_w3_1">Тренировки с командами двух-трёх клубов разных дивизионов.</li>
+            <li data-i18n="pr_w3_2">Каждый день – уникальная футбольная среда, новые наставники и уровень игры.</li>
+            <li data-i18n="pr_w3_3">Персональное сопровождение представителя агентства на всех этапах программы.</li>
+            <li data-i18n="pr_w3_4">Общение с тренерами, получение комментариев и индивидуальной обратной связи.</li>
+          </ul>
+        </div>
+        <h2 class="fr-h2 fr-h2--support-task" id="h-goal" data-i18n="pr_goal_h">Цель участия</h2>
+        <div class="fr-support-panel">
+          <p class="fr-p" data-i18n="pr_goal_p">Показать себя в реальной среде европейских академий, получить оценку уровня и — в случае высоких результатов — возможность продолжить путь в таких структурах, как CF Damm или RCD Espanyol и других.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--goal fr-sec--club-strip-only">
+      <div class="fr-container fr-container--wide fr-page-rail fr-container--strip">
+        <div class="fr-club-strip" role="img" data-i18n-aria="pr_club_strip_aria" aria-label="Партнёрские клубы">
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+          <span class="fr-club-dummy" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--white" aria-labelledby="h-flow">
+      <div class="fr-container fr-container--wide fr-page-rail fr-flow-sch">
+        <h2 class="fr-h2--flow" id="h-flow" data-i18n="pr_flow_title">ХОД ПРОГРАММЫ</h2>
+        <h3 class="fr-day-label" data-i18n="pr_s1">Суббота</h3>
+        <p class="fr-p" data-i18n="pr_s1a">Встреча в аэропорту представителем агентства</p>
+        <p class="fr-p" data-i18n="pr_s1a2">Заселение в спортивную резиденцию</p>
+        <h3 class="fr-day-label" data-i18n="pr_s2">Воскресенье</h3>
+        <p class="fr-p" data-i18n="pr_s2l1">Персональная тренировка под руководством тренера</p>
+        <p class="fr-p" data-i18n="pr_s2l2">Оценка стартового уровня</p>
+        <p class="fr-p" data-i18n="pr_s2l3">Знакомство с европейским стилем футбола</p>
+        <p class="fr-p" data-i18n="pr_s2l4">Индивидуальный подбор клубов для стажировки</p>
+        <h3 class="fr-day-label" data-i18n="pr_s3">Понедельник – пятница</h3>
+        <p class="fr-p" data-i18n="pr_mf1">Тренировки с 2–3 клубами разных дивизионов</p>
+        <p class="fr-p" data-i18n="pr_mf2a">Одна тренировка в день продолжительностью от 1 до 2</p>
+        <p class="fr-p" data-i18n="pr_mf2b">часов — в зависимости от возраста и команды</p>
+        <p class="fr-p" data-i18n="pr_mf3a">Участников оценивают тренеры, скауты, спортивные</p>
+        <p class="fr-p" data-i18n="pr_mf3b">директора и представители агентства</p>
+        <p class="fr-p" data-i18n="pr_mf4a">В конце недели участник получает подробные отчёты</p>
+        <p class="fr-p" data-i18n="pr_mf4b">от тренеров клубов, отчёт агентства по итогам недели</p>
+        <p class="fr-p" data-i18n="pr_mf4c">и индивидуальные рекомендации</p>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-price">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-price" data-i18n="pr_price_h">Стоимость участия и распорядок дня</h2>
+        <div class="fr-split">
+          <div class="fr-split__text">
+            <div class="fr-support-panel fr-support-panel--programs-price">
+            <p class="fr-p fr-price" data-i18n="pr_price_lead">Стоимость участия от 5000р</p>
+            <p class="fr-p" data-i18n="pr_includes_h">Включает :</p>
+            <ul class="fr-list fr-list--tight">
+              <li data-i18n="pr_inc1">Полная организация программы</li>
+              <li data-i18n="pr_inc2">Все тренировки и просмотры</li>
+              <li data-i18n="pr_inc3">Трансферы из/в аэропорт</li>
+              <li data-i18n="pr_inc4">Присутствие представителя агентства</li>
+              <li data-i18n="pr_inc5">Обратная связь от тренеров и агентства</li>
+            </ul>
+            <p class="fr-p fr-meals" data-i18n-html="pr_meals_html">📌 Дополнительно: питание (€110/день)</p>
+            </div>
+          </div>
+          <div class="fr-split__img">
+            <img src="assets/images/photos/support/club-presentation-hospitalet.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue" aria-labelledby="h-day">
+      <div class="fr-container fr-container--wide fr-page-rail">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-day" data-i18n="pr_day_h">День участника</h2>
+        <div class="fr-split fr-split--day">
+          <div class="fr-day-lines">
+            <div class="fr-support-panel fr-support-panel--programs-day">
+            <p class="fr-line-time"><span class="fr-ico" aria-hidden="true">🕘</span> <span data-i18n="pr_dline1">09:30 — Подъём, завтрак</span></p>
+            <p class="fr-line-time"><span class="fr-ico" aria-hidden="true">🕛</span> <span data-i18n="pr_dline2">10:00–13:00 — Свободное время</span></p>
+            <p class="fr-line-time"><span class="fr-ico" aria-hidden="true">🕐</span> <span data-i18n="pr_dline3">13:00 — Обед</span></p>
+            <p class="fr-line-time"><span class="fr-ico" aria-hidden="true">🕔</span> <span data-i18n="pr_dline4">17:00–20:00 — Тренировки</span></p>
+            <p class="fr-line-time"><span class="fr-ico" aria-hidden="true">🕘</span> <span data-i18n="pr_dline5">21:30 — Ужин</span></p>
+            <p class="fr-p fr-day-foot" data-i18n-html="pr_day_foot_html">⚽ Каждый день — новая команда,<br>новые впечатления!</p>
+            </div>
+          </div>
+          <div class="fr-split__img fr-split__img--day">
+            <img src="assets/images/photos/support/signing-blue-studio.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec--programs-blue fr-sec--dream" aria-labelledby="h-dream">
+      <div class="fr-container fr-container--wide fr-page-rail fr-dream">
+        <h2 class="fr-h2 fr-h2--support-task" id="h-dream" data-i18n="pr_dream_h">Сделай свой шаг к мечте</h2>
+        <div class="fr-support-panel fr-support-panel--programs-dream">
+        <p class="fr-dream__lead" data-i18n="pr_dream_lead">Мы строим индивидуальные программы развития и карьерного продвижения, чтобы молодой футболист:</p>
+        <ul class="fr-list fr-dream__list">
+          <li data-i18n="pr_dream_li1">Выстроил стратегию спортивного роста</li>
+          <li data-i18n="pr_dream_li2">Получил международный опыт</li>
+          <li data-i18n="pr_dream_li3">Уверенно двигался к профессиональной карьере футболиста</li>
+        </ul>
+        </div>
+        <div class="fr-dual fr-dual--dream-photos" role="group" data-i18n-aria="pr_dream_gal_aria">
+          <img src="assets/images/photos/support/dream-youth-madrid.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+          <img src="assets/images/photos/support/dream-youth-martinenc.png" width="600" height="750" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="fr-dream__cta fr-dream__cta--top fr-dream__cta--center">
+          <a href="contact.html" class="nl-pill nl-pill--green" data-i18n="home_cta_programs">Записаться на просмотры</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nl-site-foot" role="contentinfo">
+    <div class="nl-site-foot__grid nl-container">
+      <div>
+        <a class="nl-site-foot__logo" href="index.html">
+          <img src="assets/images/brand/logo-lockup.png" width="360" height="188" alt="NEXT LEVEL" decoding="async" loading="lazy">
+        </a>
+        <p class="nl-site-foot__tag" data-i18n="foot_tag">Просмотры и тренировки в академиях Европы. Сопровождение и честные ожидания.</p>
+      </div>
+      <nav data-i18n-aria="a11y_foot_nav">
+        <h2 class="nl-site-foot__h" data-i18n="foot_sections">Разделы</h2>
+        <ul class="nl-site-foot__list">
+          <li><a href="programs.html" data-i18n="nav_programs">Программы</a></li>
+          <li><a href="player-support.html" data-i18n="nav_support">Сопровождение</a></li>
+          <li><a href="about-the-project.html" data-i18n="nav_about">О проекте</a></li>
+          <li><a href="contact.html" data-i18n="nav_contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_social">Соцсети</h2>
+        <div class="nl-site-foot__social" role="group" data-i18n-aria="a11y_social_foot">
+          <a class="nl-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_ig">
+            <img src="assets/images/icons/social/instagram-logo-facebook-2-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_fb">
+            <img src="assets/images/icons/social/facebook-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-i18n-aria="a11y_li">
+            <img src="assets/images/icons/social/linkedin-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+          <a class="nl-social nl-social--wa" href="#" data-wa-cta data-i18n-aria="a11y_wa">
+            <img src="assets/images/icons/social/whatsapp-color-svgrepo-com.svg" width="24" height="24" alt="" decoding="async">
+          </a>
+        </div>
+      </div>
+      <div>
+        <h2 class="nl-site-foot__h" data-i18n="foot_lang">Язык</h2>
+        <div class="nl-lang nl-lang--foot" role="group" data-i18n-aria="a11y_lang">
+          <button type="button" class="nl-lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+          <span class="nl-lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="nl-lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="nl-site-foot__bottom">
+      <p>© <span id="year"></span> NEXT LEVEL</p>
+    </div>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

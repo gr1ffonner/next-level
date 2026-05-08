@@ -1,0 +1,1256 @@
+/* NEXT LEVEL — в тоне «football manager UI»: ночной стадион, нэви, бейджи */
+
+:root {
+  --nl-header-h: 80px;
+  --nl-ink: #0a0a0a;
+  --nl-muted: #5c5c5c;
+  --nl-line: #00000012;
+  --nl-surface: #f7f7f7;
+  --nl-green: #16a34a;
+  --nl-green-h: #15803d;
+  --nl-container: 1120px;
+  --nl-radius: 12px;
+  /* Football Manager 2000s: нэви, газон, жёлтая/лайм буква */
+  --fm-navy: #0f172a;
+  --fm-navy-mid: #1e3a5f;
+  --fm-pitch: #14532d;
+  --fm-pitch-bright: #22c55e;
+  --fm-lime: #a3e635;
+  --fm-badges-ink: #e2e8f0;
+  /* шапка: зазор справа от блока иконок до RU|EN (и бургер на <900) */
+  --nl-header-lang-offset: 8rem;
+  /* шапка: отступ слева (лого). Пиши 1.5rem / 32px / clamp(...) — «резиновый» min в clamp() часто = константа на моб. */
+  --nl-header-inner-pad-left: 8rem;
+  /* шапка: отступ .nl-header__inner справа; меньше = ближе к правому краю вьюпорта */
+  --nl-header-inner-pad-right: clamp(8px, 1.2vw, 16px);
+  /* десктоп: доп. сдвиг четырёх пунктов нави вправо (padding-left у .nl-nav) */
+  --nl-header-nav-nudge: 3rem;
+  /* 1320px — узкая колонка по центру, отсюда «лишние» поля слева/справа на широких экранах; 100% — ряд на всю ширину, только padding режет */
+  --nl-header-inner-max: 100%;
+  /* шапка: плотность иконок */
+  --nl-header-social-gap: 0.5rem;
+  --nl-header-social-hit: 40px;
+}
+
+.nl-skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 300;
+  padding: 0.5rem 1rem;
+  background: var(--nl-ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.nl-skip:focus {
+  left: 16px;
+  top: 16px;
+}
+
+body.nl-page {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--nl-ink);
+  background: linear-gradient(180deg, #e8eef3 0%, #e2e8f0 38%, #f1f5f9 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— Header ——— «туннель + софиты» */
+.nl-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  min-height: var(--nl-header-h);
+  background: linear-gradient(180deg, var(--fm-navy) 0%, #152a45 55%, var(--fm-navy-mid) 100%);
+  border-bottom: 2px solid rgb(34 197 94 / 0.35);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  transition: box-shadow 0.2s;
+}
+
+.nl-header.is-scrolled {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+}
+
+.nl-header__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--nl-header-inner-max);
+  margin: 0 auto;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  padding-left: var(--nl-header-inner-pad-left);
+  padding-right: var(--nl-header-inner-pad-right);
+  min-height: var(--nl-header-h);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nl-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Lockup на тёмном: как белый бейдж на обложке FM */
+.nl-brand__img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: min(200px, 46vw);
+  filter: brightness(0) invert(1)
+    drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+
+.nl-nav {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 900px) {
+  .nl-nav {
+    display: flex;
+    padding-left: var(--nl-header-nav-nudge);
+  }
+}
+
+.nl-nav a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.9);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.nl-nav a:hover,
+.nl-nav a:focus-visible {
+  color: #fff;
+  opacity: 0.9;
+  outline: none;
+}
+.nl-nav a.is-active,
+.nl-nav a[aria-current="page"] {
+  color: var(--fm-lime, #a3e635);
+  opacity: 1;
+}
+
+.nl-header__tail {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.nl-header__socials {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-header-social-gap);
+  flex-shrink: 0;
+  margin-right: var(--nl-header-lang-offset);
+}
+
+/* Language switcher — compact, matches dark header */
+.nl-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.nl-lang__sep {
+  color: rgb(255 255 255 / 0.35);
+  user-select: none;
+  font-weight: 500;
+}
+
+.nl-lang__btn {
+  min-width: 2rem;
+  min-height: 36px;
+  padding: 0.2rem 0.45rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.82);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nl-lang__btn:hover,
+.nl-lang__btn:focus-visible {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  outline: none;
+}
+
+.nl-lang__btn.is-active {
+  color: var(--fm-lime, #a3e635);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.nl-lang--in-drawer {
+  color: #64748b;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #cbd5e1;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.nl-lang--in-drawer .nl-lang__sep {
+  color: #94a3b8;
+}
+
+.nl-lang--in-drawer .nl-lang__btn {
+  color: #0f172a;
+  min-height: 40px;
+}
+
+.nl-lang--in-drawer .nl-lang__btn:hover,
+.nl-lang--in-drawer .nl-lang__btn:focus-visible {
+  background: rgb(15 23 42 / 0.06);
+  color: #0f172a;
+}
+
+.nl-lang--in-drawer .nl-lang__btn.is-active {
+  color: #15803d;
+  text-shadow: none;
+}
+
+.nl-lang--foot {
+  color: #94a3b8;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: var(--nl-foot-pad);
+  box-sizing: border-box;
+}
+
+.nl-lang--foot .nl-lang__sep {
+  color: #64748b;
+}
+
+.nl-lang--foot .nl-lang__btn {
+  color: #cbd5e1;
+  min-height: 40px;
+  min-width: 0;
+  padding: 0.2rem 0.35rem 0.2rem 0;
+  letter-spacing: 0.02em;
+}
+
+.nl-lang--foot .nl-lang__btn:hover,
+.nl-lang--foot .nl-lang__btn:focus-visible {
+  background: rgb(255 255 255 / 0.06);
+  color: #e2e8f0;
+}
+
+.nl-lang--foot .nl-lang__btn.is-active {
+  color: var(--fm-lime, #a3e635);
+}
+
+/* Бейдж FM: сине-нэви, контур, наклон как на обложке */
+.nl-pill--fm {
+  background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%);
+  color: #fff;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.2) inset,
+    0 2px 6px rgb(0 0 0 / 0.3);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nl-pill--fm:hover,
+.nl-pill--fm:focus-visible {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  outline: none;
+}
+
+@media (max-width: 899.98px) {
+  :root {
+    /* мобилка: лого у левого края, hero/контент в одной вертикали с шапкой */
+    --nl-header-inner-pad-left: clamp(1rem, 4.2vw, 1.5rem);
+  }
+
+  .nl-header__tail .nl-header__socials {
+    display: none;
+  }
+
+  /* RU|EN в бургер-меню; в баре не дублируем */
+  .nl-header__tail .nl-lang {
+    display: none;
+  }
+}
+
+.nl-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  min-height: 50px;
+  color: #fff;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+/* Одинаковый визуальный размер пиктограмм; клик — .nl-social min-width/height */
+/* в шапке плотнее, чем глобальные 50px у .nl-social */
+.nl-header .nl-social {
+  min-width: var(--nl-header-social-hit);
+  min-height: var(--nl-header-social-hit);
+}
+
+.nl-header .nl-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.nl-header .nl-social--wa img {
+  filter: none;
+  opacity: 1;
+  /* зелёный круг визуально крупнее контура — чуть меньше сетки */
+  width: 20px;
+  height: 20px;
+}
+
+.nl-header .nl-social--fb img {
+  /* глиф в SVG с крупным вьюбоксом — подогнать к IG/LI */
+  width: 21px;
+  height: 21px;
+  transform: scale(0.94);
+  transform-origin: center;
+}
+
+.nl-header .nl-social:hover,
+.nl-header .nl-social:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+  outline: none;
+}
+
+.nl-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .nl-burger {
+    display: none;
+  }
+}
+
+.nl-burger span {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  background: #fff;
+  border-radius: 1px;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+}
+
+.nl-burger.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nl-burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.nl-burger.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.nl-nav-backdrop {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--nl-header-h);
+  bottom: 0;
+  z-index: 88;
+  background: rgb(15 23 42 / 45%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 0.45s;
+  pointer-events: none;
+}
+
+.nl-nav-backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.32s cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+
+.nl-mobile {
+  position: fixed;
+  top: var(--nl-header-h);
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: min(100%, 22rem);
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  /* закрытие: дольше и мягче; visibility в конце, иначе панель гаснет до съезда */
+  transition:
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 0.5s;
+  border-left: 2px solid rgb(34 197 94 / 0.3);
+  pointer-events: none;
+  visibility: hidden;
+  box-shadow: -8px 0 32px rgb(0 0 0 / 18%);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nl-mobile.is-open {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.34s cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-nav-backdrop {
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .nl-nav-backdrop.is-visible {
+    transition: opacity 0.2s ease, visibility 0s;
+  }
+  .nl-mobile {
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .nl-mobile.is-open {
+    transition: transform 0.2s ease, visibility 0s;
+  }
+}
+
+/* Только пункты меню, не блок «Связаться + WA» */
+.nl-mobile > a[href] {
+  padding: 0.9rem 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #0f172a;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.nl-mobile__social {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-header-social-gap);
+  margin-top: 0.75rem;
+  padding-top: 0;
+}
+
+/* Как в шапке: единая зона тапа и размер глифа; светлый фон ящика — без invert */
+.nl-mobile__social .nl-social {
+  min-width: var(--nl-header-social-hit);
+  min-height: var(--nl-header-social-hit);
+  /* глиф слева в hit-area, не по центру — вровень с «Контакты» и остальными пунктами */
+  justify-content: flex-start;
+}
+
+.nl-mobile__social .nl-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nl-mobile__social .nl-social--wa img {
+  width: 20px;
+  height: 20px;
+}
+
+.nl-mobile__social .nl-social--fb img {
+  width: 21px;
+  height: 21px;
+  transform: scale(0.94);
+  transform-origin: left center;
+}
+
+.nl-mobile__social a {
+  border: 0;
+  padding: 0;
+}
+
+/* ——— Main & anchors ——— */
+.nl-main {
+  padding-top: var(--nl-header-h);
+}
+
+#hero,
+#features,
+#academy-video,
+#home-panels,
+#footer-cta {
+  scroll-margin-top: calc(var(--nl-header-h) + 8px);
+}
+
+/* ——— Pills (кнопки) ——— */
+.nl-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.35rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-family: inherit;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.nl-pill:active {
+  transform: scale(0.99);
+}
+
+.nl-pill--green {
+  background: var(--nl-green);
+  color: #fff;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  border: 1px solid color-mix(in srgb, var(--nl-green) 90%, #000 10%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.nl-pill--green:hover,
+.nl-pill--green:focus-visible {
+  background: var(--nl-green-h);
+  border-color: var(--nl-green-h);
+  color: #fff;
+  outline: none;
+}
+
+.nl-pill--wa {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+
+.nl-pill--wa:hover,
+.nl-pill--wa:focus-visible {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.nl-pill--black {
+  background: var(--nl-ink);
+  color: #fff;
+}
+.nl-pill--black:hover,
+.nl-pill--black:focus-visible {
+  background: #2a2a2a;
+  color: #fff;
+  outline: none;
+}
+
+/* ——— Hero ——— */
+.nl-hero {
+  position: relative;
+  /* блок по вертикали в зоне экрана под шапкой; не выше 900px на очень высоких дисплеях */
+  min-height: min(900px, max(32rem, calc(100dvh - var(--nl-header-h))));
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.nl-hero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1a1f28;
+}
+
+.nl-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  display: block;
+  /* ближе к Framer: ярче, легче, не «задушенный» */
+  filter: brightness(1.12) contrast(0.98) saturate(1.08);
+}
+
+@media (max-width: 600px) {
+  .nl-hero__bg-img {
+    object-position: 75% 90%;
+  }
+}
+
+.nl-hero__vignette {
+  position: absolute;
+  inset: 0;
+  /* слабее затемнение слева — текст всё ещё читается */
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 48%) 0%,
+    rgb(0 0 0 / 28%) 42%,
+    rgb(0 0 0 / 10%) 100%
+  );
+  pointer-events: none;
+}
+
+.nl-hero__inner {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--nl-header-inner-max);
+  margin: 0 auto;
+  padding: 2.25rem var(--nl-header-inner-pad-right) 2.5rem var(--nl-header-inner-pad-left);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.nl-hero__title {
+  font-size: clamp(1.6rem, 4.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: min(20em, 95vw);
+  margin: 0 0 0.65rem;
+  text-shadow: 0 2px 32px rgb(0 0 0 / 45%);
+}
+
+/* Строка 2: подзаголовок + флаги в одной линии (с переносом на узких) */
+.nl-hero__subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.95);
+  margin: 0 0 1.5rem;
+  text-shadow: 0 1px 16px rgb(0 0 0 / 35%);
+  max-width: min(44rem, 100%);
+}
+
+.nl-hero__sub-text {
+  display: inline;
+  margin: 0;
+}
+
+.nl-hero__flags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.nl-hero__flag {
+  display: block;
+  width: auto;
+  height: 1.1em;
+  min-height: 18px;
+  max-height: 1.4rem;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 12%);
+}
+
+.nl-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ——— Features: заголовок + 2 колонки + cutout ——— */
+.nl-features {
+  padding: clamp(3rem, 6vw, 4.5rem) clamp(16px, 3vw, 28px) clamp(2.5rem, 4vw, 3.5rem);
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 4px 0 rgb(34 197 94 / 0.12);
+}
+
+.nl-container {
+  max-width: var(--nl-container);
+  margin: 0 auto;
+}
+
+.nl-features__head {
+  text-align: center;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  max-width: min(42rem, 100%);
+  margin: 0 auto 2.25rem;
+}
+
+/* Три карточки: фото сверху, нумерованный заголовок + текст снизу */
+.nl-feature-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .nl-feature-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+}
+
+.nl-feature-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 28px rgb(15 23 42 / 7%);
+  border: 1px solid #e2e8f0;
+}
+
+.nl-feature-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.nl-feature-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.nl-feature-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem 1.3rem;
+  background: #f0f4f8;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nl-feature-card__h {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.45rem;
+  color: var(--nl-ink);
+  text-align: left;
+}
+
+.nl-feature-card__n {
+  color: #22c55e;
+  font-weight: 800;
+  margin-right: 0.2rem;
+  font-size: 0.95em;
+}
+
+.nl-feature-card__p {
+  margin: 0;
+  color: #5c5c5c;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Плейсхолдер под будущее видео (пока — hero-poster.webp) */
+.nl-video-placeholder {
+  width: 100%;
+  background: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nl-video-placeholder__frame {
+  margin: 0 auto;
+  max-width: var(--nl-header-inner-max, 100%);
+  line-height: 0;
+  overflow: hidden;
+}
+
+.nl-video-placeholder__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Две плитки-кнопки: программа / сопровождение */
+.nl-home-panels {
+  padding: clamp(2rem, 4vw, 3rem) clamp(16px, 3vw, 28px);
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nl-home-panels__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: var(--nl-container);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .nl-home-panels__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.nl-home-panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  aspect-ratio: 16 / 9;
+  min-height: 12rem;
+  box-shadow: 0 6px 28px rgb(15 23 42 / 12%);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.nl-home-panel__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.nl-home-panel:hover .nl-home-panel__img,
+.nl-home-panel:focus-visible .nl-home-panel__img {
+  transform: scale(1.05);
+}
+
+.nl-home-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.2) 0%,
+    rgb(0 0 0 / 0.5) 100%
+  );
+  pointer-events: none;
+}
+
+.nl-home-panel__label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1.15rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.1vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.55);
+}
+
+.nl-home-panel:hover,
+.nl-home-panel:focus-visible {
+  color: #fff;
+  outline: none;
+}
+
+.nl-home-panel:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--nl-green, #16a34a);
+}
+
+/* ——— Form ——— */
+.nl-form-section {
+  background: #fff;
+  padding: clamp(2.5rem, 4vw, 3.5rem) clamp(16px, 3vw, 28px);
+}
+
+.nl-form-block {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.nl-form-section__h {
+  text-align: center;
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
+.nl-form-hint {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.4;
+}
+
+.nl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nl-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: #333;
+}
+
+.nl-field input,
+.nl-field select,
+.nl-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--nl-ink);
+  font: inherit;
+}
+
+.nl-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.nl-field-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 480px) {
+  .nl-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nl-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.nl-form-actions .nl-pill {
+  flex: 1;
+  min-width: 8rem;
+}
+
+/* ——— CTA block ——— */
+.nl-cta {
+  text-align: center;
+  padding: clamp(2.5rem, 4vw, 3.5rem) 1.25rem;
+  background: #fff;
+  border-top: 1px solid var(--nl-line);
+}
+
+.nl-cta__wrap {
+  max-width: min(52rem, 100%);
+  margin: 0 auto;
+}
+
+.nl-cta__text {
+  margin-bottom: 1.35rem;
+}
+
+.nl-cta h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  max-width: none;
+  margin: 0 auto 0.45rem;
+  line-height: 1.3;
+  color: var(--nl-ink);
+}
+
+.nl-cta__lead {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: none;
+}
+
+.nl-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+.nl-cta__wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #fff;
+  color: #16a34a;
+  border: 1px solid #16a34a;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.nl-cta__wa-btn:hover,
+.nl-cta__wa-btn:focus-visible {
+  background: rgb(22 163 74 / 0.08);
+  border-color: var(--nl-green-h, #15803d);
+  color: var(--nl-green-h, #15803d);
+  outline: none;
+}
+
+.nl-cta__wa-btn img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.nl-foot {
+  padding: 1.25rem 1rem 2rem;
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  background: #fafafa;
+  border-top: 1px solid var(--nl-line);
+}
+
+/* Расширенный подвал: тёмный «спорт/tech», не референс с бежем */
+.nl-site-foot {
+  --nl-foot-pad: 0; /* колонки ложатся на сетку / flex без внутреннего сдвига — равные зазоры */
+  background: linear-gradient(180deg, #0c1220 0%, #0f172a 40%, #152a45 100%);
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-top: 3px solid rgb(34 197 94 / 0.5);
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.2);
+}
+
+.nl-site-foot a {
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.nl-site-foot a:hover,
+.nl-site-foot a:focus-visible {
+  color: #fff;
+  outline: none;
+}
+
+.nl-site-foot__grid {
+  display: grid;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: var(--nl-container);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: clamp(2rem, 4vw, 2.5rem) clamp(16px, 3vw, 28px) 1.5rem;
+}
+
+/* Планшет: сетка 2×2 с одним и тем же зазором */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .nl-site-foot__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* В широком ряду: три одинаковых разрыва между четырьмя по ширине контента блоками */
+@media (min-width: 1024px) {
+  .nl-site-foot__grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nl-site-foot__grid > * {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+.nl-site-foot__logo img {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 170px;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  margin-bottom: 0.65rem;
+}
+
+.nl-site-foot__tag {
+  margin: 0;
+  max-width: 22em;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.nl-site-foot__h {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 0.65rem;
+  padding-left: var(--nl-foot-pad);
+  box-sizing: border-box;
+}
+
+.nl-site-foot__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-left: var(--nl-foot-pad);
+  box-sizing: border-box;
+}
+
+.nl-site-foot__list a {
+  display: block;
+  padding: 0.3rem 0;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.nl-site-foot__social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+}
+
+/* Как в шапке: зона тапа; глиф слева — вровень с «Соцсети» */
+.nl-site-foot .nl-social {
+  min-width: var(--nl-header-social-hit);
+  min-height: var(--nl-header-social-hit);
+  justify-content: flex-start;
+}
+
+.nl-site-foot .nl-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.nl-site-foot .nl-social--wa img {
+  filter: none;
+  opacity: 1;
+  width: 20px;
+  height: 20px;
+}
+
+.nl-site-foot .nl-social--fb img {
+  width: 21px;
+  height: 21px;
+  transform: scale(0.94);
+  transform-origin: left center;
+}
+
+.nl-site-foot .nl-social:hover,
+.nl-site-foot .nl-social:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+  outline: none;
+  border-radius: 8px;
+}
+
+.nl-site-foot__bottom {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  padding: 0.9rem 1rem max(0.9rem, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+ /* prefers-reduced-motion: hero is static image only, no change needed */

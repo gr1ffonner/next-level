@@ -1,0 +1,488 @@
+/**
+ * Внутренние страницы: группировка контента без «копии референса».
+ * Стиль: сланец + зелёный акцент бренда, Inter, карточки с бордюром, таймлайн-точки.
+ */
+
+.nl-sub {
+  padding-top: var(--nl-header-h);
+  background: #fff;
+}
+
+.nl-sub-hero {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(16px, 3vw, 28px) clamp(1.25rem, 3vw, 1.75rem);
+  background: linear-gradient(180deg, #f1f5f9 0%, #fff 100%);
+  border-bottom: 2px solid rgb(34 197 94 / 0.28);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+}
+
+.nl-sub-hero h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.nl-sub-hero p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #64748b;
+  max-width: 38rem;
+}
+
+.nl-sec {
+  padding: clamp(2rem, 4vw, 2.75rem) clamp(16px, 3vw, 28px);
+}
+
+.nl-sec--slate {
+  background: #f1f5f9;
+}
+
+.nl-sec--line {
+  border-top: 1px solid #e2e8f0;
+}
+
+.nl-sec h2,
+.nl-sec__h {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.nl-lead {
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Сетка карточек */
+.nl-tiles {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 560px) {
+  .nl-tiles--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .nl-tiles--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Ход программы: одна колонка */
+.nl-tiles--stack {
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+}
+
+.nl-tile {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.05rem 1rem 1.1rem 1.1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  border-left: 4px solid var(--nl-green, #16a34a);
+}
+
+.nl-sec--slate .nl-tile {
+  background: #fff;
+}
+
+.nl-tile h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+}
+
+.nl-tile p,
+.nl-tile li {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.nl-tile ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* Ход программы: превью + текст */
+.nl-tile--media {
+  display: grid;
+  grid-template-columns: minmax(10rem, 32%) 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.nl-tile__media {
+  margin: 0;
+  min-height: 9.5rem;
+  background: #e2e8f0;
+}
+
+.nl-tile__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 9.5rem;
+  object-fit: cover;
+  display: block;
+}
+
+.nl-tile__body {
+  padding: 1.05rem 1rem 1.1rem 1.1rem;
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .nl-tile--media {
+    grid-template-columns: 1fr;
+  }
+
+  .nl-tile__media {
+    min-height: 0;
+    max-height: 13rem;
+  }
+
+  .nl-tile__media img {
+    min-height: 0;
+    max-height: 13rem;
+  }
+}
+
+/* Сопровождение: лента кадров */
+.nl-sec--photo-ribbon {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.nl-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 800px) {
+  .nl-photo-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+.nl-photo-grid__item {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 2px 16px rgb(15 23 42 / 8%);
+  border: 1px solid #e2e8f0;
+}
+
+.nl-photo-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Контакты: фон + карточка формы */
+.nl-sec--contact-bg {
+  position: relative;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.nl-sec--contact-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, rgb(15 23 42 / 0.93) 0%, rgb(15 23 42 / 0.78) 45%, rgb(30 41 59 / 0.9) 100%),
+    url("../assets/images/photos/program/schedule-week-pitch.png") center / cover no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nl-sec--contact-bg .nl-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Карточка «руководитель»: плейсхолдер фото + текст */
+.nl-tile.nl-profile-card {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.nl-profile-card__media {
+  margin: 0;
+}
+
+.nl-profile-card__ph {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 10rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #e2e8f0 0%, #f8fafc 100%);
+  border: 1px dashed #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.3;
+  padding: 0.5rem;
+}
+
+.nl-profile-card__ph-txt {
+  display: block;
+  pointer-events: none;
+}
+
+.nl-profile-card__body {
+  min-width: 0;
+}
+
+.nl-profile-card__role {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin: -0.2rem 0 0.6rem;
+}
+
+@media (max-width: 520px) {
+  .nl-tile.nl-profile-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nl-profile-card__media {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nl-profile-card__ph {
+    max-width: 11rem;
+  }
+}
+
+/* Вертикальный поток с номерами-кружками */
+.nl-flow {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nl-flow__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  align-items: start;
+}
+
+.nl-flow__item:first-child {
+  padding-top: 0;
+}
+
+.nl-flow__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.nl-flow__n {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: rgb(22 163 74 / 0.12);
+  color: var(--nl-green-h, #15803d);
+  font-weight: 800;
+  font-size: 0.68rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nl-flow__body h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.nl-flow__body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+/* Текст + картинка: на всю ширину .nl-container (без max-width, иначе кривой стык с .nl-sub-hero / заголовками секций) */
+.nl-split {
+  width: 100%;
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .nl-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.5rem;
+  }
+}
+
+.nl-split--flip .nl-split__media {
+  order: -1;
+}
+
+@media (min-width: 800px) {
+  .nl-split--flip .nl-split__media {
+    order: 0;
+  }
+}
+
+.nl-split__media {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 12px 40px rgb(15 23 42 / 9%);
+  border: 1px solid #e2e8f0;
+}
+
+.nl-split__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nl-split__text p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.nl-split__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Вертикальное расписание дня (programs) */
+.nl-day-schedule .nl-day-schedule__list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.nl-day-schedule__item {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) 1fr;
+  gap: 0.4rem 1rem;
+  align-items: start;
+  padding: 0.7rem 0;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.nl-day-schedule__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.nl-day-schedule__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.nl-day-schedule__desc {
+  color: #475569;
+}
+
+.nl-day-schedule__foot {
+  margin: 0.75rem 0 0 !important;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #64748b !important;
+}
+
+.nl-text-cta {
+  margin: 0.9rem 0 0;
+}
+
+.nl-text-cta:only-child,
+.nl-text-cta:last-child {
+  margin-bottom: 0;
+}
+
+.nl-prose-cta {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* Текущая страница — цвет как в шапке, без линии (см. landing .nl-nav) */
+.nl-nav a.is-active,
+.nl-nav a[aria-current="page"] {
+  color: #bef264;
+  opacity: 1;
+}
+
+.nl-mobile a.is-active,
+.nl-mobile a[aria-current="page"] {
+  color: #15803d;
+  font-weight: 800;
+}
+
+/* Контакты: форма — без переопределения заголовка, тянем .nl-form-section__h из landing */
+.nl-page-form .nl-form-section {
+  background: transparent;
+  padding: 0;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Главная + контакты: белая карточка на фоне .nl-sec--contact-bg (после сброса выше) */
+.nl-sec--contact-bg .nl-form-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 3vw, 1.5rem) clamp(1.75rem, 3vw, 2.25rem);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
